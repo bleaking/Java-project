@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether — Sign In</title>
+
+  <!-- Typography: Inter & Plus Jakarta Sans with crisp system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: 150ms var(--ease-out);
+      --transition-base: 240ms var(--ease-out);
+      --transition-slow: 400ms var(--ease-out);
+
+      /* Accent Palette */
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-ring: rgba(99, 102, 241, 0.38);
+
+      /* Semantic Status */
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+    }
+
+    /* Dark Mode (Default) */
+    [data-theme="dark"] {
+      --bg-page: #09090b;
+      --bg-surface: #0c0c0f;
+      --bg-card: rgba(24, 24, 27, 0.65);
+      --bg-input: #131316;
+      --bg-input-hover: #18181c;
+      --bg-btn-secondary: #16161a;
+      --bg-btn-secondary-hover: #1f1f25;
+      --bg-toast: #18181b;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --border-input: rgba(255, 255, 255, 0.11);
+
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+
+      /* Left Panel Atmosphere */
+      --visual-bg: #07070a;
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --spotlight-1: rgba(99, 102, 241, 0.22);
+      --spotlight-2: rgba(56, 189, 248, 0.14);
+      --glass-bg: rgba(18, 18, 22, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Light Mode */
+    [data-theme="light"] {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-input: #ffffff;
+      --bg-input-hover: #f8fafc;
+      --bg-btn-secondary: #ffffff;
+      --bg-btn-secondary-hover: #f1f5f9;
+      --bg-toast: #ffffff;
+
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --border-input: rgba(15, 23, 42, 0.14);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.1);
+      --shadow-glow: 0 0 0 1px rgba(15, 23, 42, 0.05), 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+
+      /* Left Panel Atmosphere (stays refined dark-slate or crisp luxury light) */
+      --visual-bg: #0b0e17;
+      --grid-line: rgba(255, 255, 255, 0.05);
+      --spotlight-1: rgba(99, 102, 241, 0.28);
+      --spotlight-2: rgba(14, 165, 233, 0.18);
+      --glass-bg: rgba(17, 24, 39, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. SPLIT-SCREEN LAYOUT
+       ========================================================================== */
+    .auth-shell {
+      display: grid;
+      grid-template-columns: 48% 52%;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* --- Left Visual Panel --- */
+    .visual-panel {
+      position: relative;
+      background-color: var(--visual-bg);
+      color: #fafafa;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-right: 1px solid var(--border-subtle);
+      isolation: isolate;
+    }
+
+    /* Interactive Spotlight / Mesh Gradient */
+    .visual-spotlight {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(
+          680px circle at var(--mouse-x, 35%) var(--mouse-y, 30%),
+          var(--spotlight-1),
+          transparent 60%
+        ),
+        radial-gradient(
+          520px circle at 80% 85%,
+          var(--spotlight-2),
+          transparent 55%
+        );
+      transition: background 120ms linear;
+      pointer-events: none;
+    }
+
+    /* Architectural Grid Overlay */
+    .visual-grid {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 40%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Brand Header */
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(56, 189, 248, 0.15));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.22);
+    }
+
+    /* Editorial Copy */
+    .visual-hero {
+      max-width: 460px;
+      margin: 48px 0 36px;
+    }
+
+    .visual-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #d4d4d8;
+      margin-bottom: 20px;
+      letter-spacing: 0.01em;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--success);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      animation: pulse 2.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.75; }
+    }
+
+    .visual-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .visual-headline span {
+      background: linear-gradient(135deg, #c7d2fe 0%, #818cf8 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .visual-subtext {
+      font-size: 0.95rem;
+      color: #a1a1aa;
+      line-height: 1.6;
+    }
+
+    /* Glassmorphic Telemetry Preview Card */
+    .telemetry-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.65);
+      max-width: 460px;
+    }
+
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .telemetry-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e4e4e7;
+      letter-spacing: 0.01em;
+    }
+
+    .telemetry-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .telemetry-metric {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: #a1a1aa;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .metric-value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Customer Quote */
+    .visual-footer {
+      margin-top: 32px;
+      max-width: 460px;
+    }
+
+    .quote-text {
+      font-size: 0.875rem;
+      color: #d4d4d8;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #a1a1aa;
+    }
+
+    .author-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .quote-author strong {
+      color: #f4f4f5;
+      font-weight: 500;
+    }
+
+    /* --- Right Form Panel --- */
+    .form-panel {
+      position: relative;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 24px;
+      min-height: 100vh;
+    }
+
+    /* Top Bar inside Form Panel */
+    .form-topbar {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .mobile-brand {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      pointer-events: auto;
+    }
+
+    .mobile-brand .brand-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--accent-soft);
+      border-color: var(--border-subtle);
+      box-shadow: none;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      margin-left: auto;
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-btn-secondary);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-btn-secondary-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+    /* Form Container */
+    .auth-container {
+      width: 100%;
+      max-width: 410px;
+      margin: 44px auto 24px;
+    }
+
+    /* View Switching Animation */
+    .auth-view {
+      display: none;
+      animation: viewEnter 300ms var(--ease-out) forwards;
+    }
+
+    .auth-view.is-active {
+      display: block;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Shake Animation on Invalid Submit */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .is-shaking {
+      animation: shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Headings */
+    .auth-header {
+      margin-bottom: 28px;
+    }
+
+    .auth-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       4. FORM ELEMENTS & MICRO-INTERACTIONS
+       ========================================================================== */
+    .oauth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-oauth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-input);
+      background: var(--bg-btn-secondary);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-oauth:hover:not(:disabled) {
+      background: var(--bg-btn-secondary-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-oauth:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-oauth:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 22px 0;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* Input Group */
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .link-subtle {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .link-subtle:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-control {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-input);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .input-control.has-action {
+      padding-right: 44px;
+    }
+
+    .input-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-control:hover:not(:focus) {
+      background: var(--bg-input-hover);
+      border-color: var(--border-strong);
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .field.has-error .input-control {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-soft);
+    }
+
+    /* Show/Hide Password Button */
+    .input-action {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .input-action:hover {
+      color: var(--text-primary);
+      background: var(--border-subtle);
+    }
+
+    /* Inline Error & Caps Lock Badge */
+    .field-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .field.has-error .field-error {
+      display: inline-flex;
+    }
+
+    .caps-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--warning);
+      background: var(--warning-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      margin-left: auto;
+    }
+
+    .caps-badge.is-visible {
+      display: inline-flex;
+    }
+
+    /* Custom Checkbox */
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 22px;
+      gap: 12px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .checkbox-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .checkbox-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .checkbox-box svg {
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all var(--transition-fast);
+      color: #ffffff;
+    }
+
+    .checkbox-input:checked + .checkbox-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .checkbox-input:checked + .checkbox-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .checkbox-input:focus-visible + .checkbox-box {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Primary Submit Button */
+    .btn-primary {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), 0 8px 20px -6px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-md);
+      background: var(--bg-btn-secondary);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-btn-secondary-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 650ms linear infinite;
+      display: none;
+    }
+
+    .btn-oauth .spinner {
+      border-color: var(--border-strong);
+      border-top-color: var(--accent);
+    }
+
+    .is-loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Password Strength Meter & Checklist */
+    .strength-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .strength-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    .strength-label {
+      font-weight: 600;
+    }
+
+    .strength-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .strength-bar {
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--border-subtle);
+      transition: background var(--transition-base);
+    }
+
+    .strength-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+    }
+
+    .strength-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .strength-item.is-met {
+      color: var(--success);
+    }
+
+    .strength-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+    }
+
+    .strength-item.is-met .strength-dot {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    /* Footer Switcher */
+    .auth-footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-footer button {
+      margin-left: 4px;
+    }
+
+    /* ==========================================================================
+       5. AUTHENTICATED SESSION CARD
+       ========================================================================== */
+    .session-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .session-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 12px 28px -8px rgba(99, 102, 241, 0.5);
+    }
+
+    .session-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .session-details {
+      margin: 22px 0 24px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      display: grid;
+      gap: 10px;
+    }
+
+    .session-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .session-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .session-row span:last-child {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       6. TOAST NOTIFICATION SYSTEM
+       ========================================================================== */
+    .toast-region {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-toast);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-glow);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      animation: toastIn 280ms var(--ease-out) forwards;
+    }
+
+    .toast.is-leaving {
+      animation: toastOut 220ms var(--ease-out) forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(10px) scale(0.96); }
+    }
+
+    .toast-icon {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .toast-icon.success { color: var(--success); }
+    .toast-icon.info { color: var(--accent); }
+    .toast-icon.warning { color: var(--warning); }
+
+    .toast-body {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .toast-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .toast-desc {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .toast-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      transition: color var(--transition-fast);
+    }
+
+    .toast-close:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE & ACCESSIBILITY (REDUCED MOTION)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-panel {
+        display: none;
+      }
+
+      .form-panel {
+        background: var(--bg-page);
+        padding: 24px 16px;
+      }
+
+      .mobile-brand {
+        display: inline-flex;
+      }
+
+      .auth-container {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 32px 24px;
+        box-shadow: var(--shadow-md);
+        margin-top: 64px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .oauth-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .strength-checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-container {
+        padding: 26px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-shell">
+    <!-- ====================================================================
+         LEFT VISUAL PANEL (Desktop)
+         ==================================================================== -->
+    <section class="visual-panel" id="visualPanel" aria-label="Aether Platform Overview">
+      <div class="visual-spotlight" aria-hidden="true"></div>
+      <div class="visual-grid" aria-hidden="true"></div>
+
+      <!-- Brand Logo -->
+      <header class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="url(#aetherGrad)" stroke-width="2" stroke-linejoin="round" />
+            <path d="M12 7L16.5 15H7.5L12 7Z" fill="url(#aetherGrad)" />
+            <defs>
+              <linearGradient id="aetherGrad" x1="3.5" y1="2" x2="20.5" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C7D2FE" />
+                <stop offset="0.55" stop-color="#818CF8" />
+                <stop offset="1" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span>Aether</span>
+      </header>
+
+      <!-- Editorial Headline & Telemetry Preview -->
+      <div>
+        <div class="visual-hero">
+          <div class="visual-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Zero-Trust Identity Engine v4.2
+          </div>
+          <h1 class="visual-headline">
+            Security infrastructure built for <span>modern velocity.</span>
+          </h1>
+          <p class="visual-subtext">
+            Authenticate teams, orchestrate permissions, and audit every session with sub-millisecond edge verification.
+          </p>
+        </div>
+
+        <!-- Floating Glassmorphic Security Telemetry Card -->
+        <div class="telemetry-card" role="region" aria-label="Live Security Telemetry">
+          <div class="telemetry-header">
+            <div class="telemetry-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              Live Security Telemetry
+            </div>
+            <span class="telemetry-tag">Operational</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-metric">
+              <span class="metric-label">Encryption</span>
+              <span class="metric-value">E2E AES-256</span>
+            </div>
+            <div class="telemetry-metric">
+              <span class="metric-label">Auth Standard</span>
+              <span class="metric-value">Passkey Ready</span>
+            </div>
+            <div class="telemetry-metric">
+              <span class="metric-label">Global SLA</span>
+              <span class="metric-value">99.99% Uptime</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Customer Quote -->
+      <footer class="visual-footer">
+        <p class="quote-text">
+          “Aether cut our enterprise SSO onboarding from weeks to minutes. It feels invisible to our engineers and airtight to our auditors.”
+        </p>
+        <div class="quote-author">
+          <span class="author-avatar" aria-hidden="true">ER</span>
+          <div>
+            <strong>Elena Rostova</strong> &middot; VP of Engineering, Meridian
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         RIGHT FORM PANEL
+         ==================================================================== -->
+    <section class="form-panel" aria-label="Authentication">
+      <!-- Top Bar: Mobile Brand + Theme Toggle -->
+      <div class="form-topbar">
+        <div class="mobile-brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="#6366f1" stroke-width="2" stroke-linejoin="round" />
+              <path d="M12 7L16.5 15H7.5L12 7Z" fill="#6366f1" />
+            </svg>
+          </span>
+          <span>Aether</span>
+        </div>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Toggle Dark / Light Mode"
+        >
+          <!-- Moon Icon (shown in Dark Mode) -->
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Sun Icon (shown in Light Mode) -->
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="auth-container">
+        <!-- ================================================================
+             VIEW 1: SIGN IN
+             ================================================================ -->
+        <div class="auth-view is-active" id="viewSignIn" data-view="signin">
+          <div class="auth-header">
+            <h2 class="auth-title">Welcome back</h2>
+            <p class="auth-subtitle">Sign in to your Aether workspace to continue.</p>
+          </div>
+
+          <!-- OAuth / SSO Quick Buttons -->
+          <div class="oauth-grid" role="group" aria-label="Single Sign-On Options">
+            <button type="button" class="btn-oauth" data-sso="Google">
+              <span class="spinner" aria-hidden="true"></span>
+              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Google</span>
+            </button>
+
+            <button type="button" class="btn-oauth" data-sso="GitHub">
+              <span class="spinner" aria-hidden="true"></span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+              <span>GitHub</span>
+            </button>
+
+            <button type="button" class="btn-oauth" data-sso="Passkey">
+              <span class="spinner" aria-hidden="true"></span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7.5" cy="15.5" r="5.5" />
+                <path d="m21 2-9.6 9.6" />
+                <path d="m15.5 7.5 3 3L22 7l-3-3" />
+              </svg>
+              <span>Passkey</span>
+            </button>
+          </div>
+
+          <div class="divider">or continue with email</div>
+
+          <form id="signInForm" novalidate>
+            <!-- Email -->
+            <div class="field" id="signInEmailField">
+              <div class="field-header">
+                <label class="field-label" for="signInEmail">Work email</label>
+                <button type="button" class="link-subtle" id="demoFillBtn">Use demo account</button>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="email"
+                  id="signInEmail"
+                  name="email"
+                  class="input-control"
+                  placeholder="name@company.com"
+                  autocomplete="email"
+                  required
+                  aria-describedby="signInEmailError"
+                />
+              </div>
+              <div class="field-meta">
+                <span class="field-error" id="signInEmailError" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="field" id="signInPasswordField">
+              <div class="field-header">
+                <label class="field-label" for="signInPassword">Password</label>
+                <button type="button" class="link-subtle" data-switch="reset">Forgot password?</button>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="signInPassword"
+                  name="password"
+                  class="input-control has-action"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                  aria-describedby="signInPasswordError"
+                />
+                <button
+                  type="button"
+                  class="input-action toggle-password"
+                  data-target="signInPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </button>
+              </div>
+              <div class="field-meta">
+                <span class="field-error" id="signInPasswordError" role="alert"></span>
+                <span class="caps-badge" data-caps-indicator aria-live="polite">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19V5M5 12l7-7 7 7" />
+                  </svg>
+                  Caps Lock
+                </span>
+              </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-row">
+              <label class="checkbox-label">
+                <input type="checkbox" class="checkbox-input" id="rememberMe" checked />
+                <span class="checkbox-box" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>Keep me signed in for 30 days</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary" id="signInSubmit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-text">Sign in</span>
+            </button>
+          </form>
+
+          <p class="auth-footer">
+            Don’t have an account?
+            <button type="button" class="link-subtle" data-switch="signup">Create one</button>
+          </p>
+        </div>
+
+        <!-- ================================================================
+             VIEW 2: CREATE ACCOUNT
+             ================================================================ -->
+        <div class="auth-view" id="viewSignUp" data-view="signup">
+          <div class="auth-header">
+            <h2 class="auth-title">Create your account</h2>
+            <p class="auth-subtitle">Start your 14-day enterprise trial. No credit card required.</p>
+          </div>
+
+          <form id="signUpForm" novalidate>
+            <!-- Full Name -->
+            <div class="field" id="signUpNameField">
+              <div class="field-header">
+                <label class="field-label" for="signUpName">Full name</label>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="signUpName"
+                  name="name"
+                  class="input-control"
+                  placeholder="Alex Rivera"
+                  autocomplete="name"
+                  required
+                  aria-describedby="signUpNameError"
+                />
+              </div>
+              <div class="field-meta">
+                <span class="field-error" id="signUpNameError" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="field" id="signUpEmailField">
+              <div class="field-header">
+                <label class="field-label" for="signUpEmail">Work email</label>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="email"
+                  id="signUpEmail"
+                  name="email"
+                  class="input-control"
+                  placeholder="alex@company.com"
+                  autocomplete="email"
+                  required
+                  aria-describedby="signUpEmailError"
+                />
+              </div>
+              <div class="field-meta">
+                <span class="field-error" id="signUpEmailError" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Password + Live Strength Meter -->
+            <div class="field" id="signUpPasswordField">
+              <div class="field-header">
+                <label class="field-label" for="signUpPassword">Password</label>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="signUpPassword"
+                  name="password"
+                  class="input-control has-action"
+                  placeholder="Create a strong password"
+                  autocomplete="new-password"
+                  required
+                  aria-describedby="signUpPasswordError"
+                />
+                <button
+                  type="button"
+                  class="input-action toggle-password"
+                  data-target="signUpPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </button>
+              </div>
+              <div class="field-meta">
+                <span class="field-error" id="signUpPasswordError" role="alert"></span>
+                <span class="caps-badge" data-caps-indicator aria-live="polite">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19V5M5 12l7-7 7 7" />
+                  </svg>
+                  Caps Lock
+                </span>
+              </div>
+
+              <!-- Real-time Strength Meter & Checklist -->
+              <div class="strength-box" aria-live="polite">
+                <div class="strength-header">
+                  <span>Password strength</span>
+                  <span class="strength-label" id="strengthLabel">Empty</span>
+                </div>
+                <div class="strength-bars" aria-hidden="true">
+                  <div class="strength-bar" data-bar="1"></div>
+                  <div class="strength-bar" data-bar="2"></div>
+                  <div class="strength-bar" data-bar="3"></div>
+                  <div class="strength-bar" data-bar="4"></div>
+                </div>
+                <ul class="strength-checklist">
+                  <li class="strength-item" data-req="length">
+                    <span class="strength-dot" aria-hidden="true">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    </span>
+                    8+ characters
+                  </li>
+                  <li class="strength-item" data-req="upper">
+                    <span class="strength-dot" aria-hidden="true">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    </span>
+                    Uppercase letter
+                  </li>
+                  <li class="strength-item" data-req="number">
+                    <span class="strength-dot" aria-hidden="true">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    </span>
+                    At least 1 number
+                  </li>
+                  <li class="strength-item" data-req="symbol">
+                    <span class="strength-dot" aria-hidden="true">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    </span>
+                    Special symbol
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="signUpSubmit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-text">Create account</span>
+            </button>
+          </form>
+
+          <p class="auth-footer">
+            Already have an account?
+            <button type="button" class="link-subtle" data-switch="signin">Sign in</button>
+          </p>
+        </div>
+
+        <!-- ================================================================
+             VIEW 3: RESET PASSWORD
+             ================================================================ -->
+        <div class="auth-view" id="viewReset" data-view="reset">
+          <div class="auth-header">
+            <h2 class="auth-title">Reset password</h2>
+            <p class="auth-subtitle">Enter your work email and we’ll send you a secure recovery link.</p>
+          </div>
+
+          <form id="resetForm" novalidate>
+            <div class="field" id="resetEmailField">
+              <div class="field-header">
+                <label class="field-label" for="resetEmail">Work email</label>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="email"
+                  id="resetEmail"
+                  name="email"
+                  class="input-control"
+                  placeholder="name@company.com"
+                  autocomplete="email"
+                  required
+                  aria-describedby="resetEmailError"
+                />
+              </div>
+              <div class="field-meta">
+                <span class="field-error" id="resetEmailError" role="alert"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="resetSubmit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-text">Send recovery link</span>
+            </button>
+          </form>
+
+          <p class="auth-footer">
+            Remembered your password?
+            <button type="button" class="link-subtle" data-switch="signin">Back to Sign In</button>
+          </p>
+        </div>
+
+        <!-- ================================================================
+             VIEW 4: AUTHENTICATED / SESSION ACTIVE
+             ================================================================ -->
+        <div class="auth-view" id="viewSession" data-view="session">
+          <div class="session-card">
+            <div class="session-avatar" id="sessionInitials" aria-hidden="true">AR</div>
+            <div class="session-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Session Active
+            </div>
+            <h2 class="auth-title" id="sessionGreeting">Welcome, Alex</h2>
+            <p class="auth-subtitle" id="sessionEmail">alex@aether.dev</p>
+
+            <div class="session-details">
+              <div class="session-row">
+                <span>Auth Method</span>
+                <span id="sessionMethod">Password + TLS 1.3</span>
+              </div>
+              <div class="session-row">
+                <span>Session ID</span>
+                <span id="sessionId">aeth_9f2k8x</span>
+              </div>
+              <div class="session-row">
+                <span>Signed In At</span>
+                <span id="sessionTime">Just now</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-secondary" id="signOutBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Toast Notification Region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. THEME MANAGEMENT (Dark default, persisted in localStorage)
+         ====================================================================== */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById("themeToggle");
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem("aether-theme", theme);
+        } catch (_) {
+          /* Ignore storage errors in restricted environments */
+        }
+      }
+
+      // Initialize theme from localStorage or default to dark
+      try {
+        const savedTheme = localStorage.getItem("aether-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          applyTheme(savedTheme);
+        }
+      } catch (_) {}
+
+      themeToggleBtn.addEventListener("click", () => {
+        const current = htmlEl.getAttribute("data-theme") || "dark";
+        const next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      /* ======================================================================
+         2. INTERACTIVE MOUSE SPOTLIGHT (Left Visual Panel)
+         ====================================================================== */
+      const visualPanel = document.getElementById("visualPanel");
+      if (visualPanel) {
+        visualPanel.addEventListener("mousemove", (e) => {
+          const rect = visualPanel.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          visualPanel.style.setProperty("--mouse-x", `${x.toFixed(2)}%`);
+          visualPanel.style.setProperty("--mouse-y", `${y.toFixed(2)}%`);
+        });
+      }
+
+      /* ======================================================================
+         3. TOAST NOTIFICATION SYSTEM
+         ====================================================================== */
+      const toastRegion = document.getElementById("toastRegion");
+
+      const toastIcons = {
+        success: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+        info: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+        warning: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+      };
+
+      function showToast({ title, desc = "", type = "info", duration = 4000 }) {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.setAttribute("role", "status");
+        toast.innerHTML = `
+          <span class="toast-icon ${type}" aria-hidden="true">${toastIcons[type] || toastIcons.info}</span>
+          <div class="toast-body">
+            <div class="toast-title">${title}</div>
+            ${desc ? `<div class="toast-desc">${desc}</div>` : ""}
+          </div>
+          <button type="button" class="toast-close" aria-label="Dismiss notification">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        `;
+
+        const dismiss = () => {
+          if (toast.classList.contains("is-leaving")) return;
+          toast.classList.add("is-leaving");
+          toast.addEventListener("animationend", () => toast.remove(), { once: true });
+        };
+
+        toast.querySelector(".toast-close").addEventListener("click", dismiss);
+        toastRegion.appendChild(toast);
+
+        if (duration > 0) {
+          setTimeout(dismiss, duration);
+        }
+      }
+
+      /* ======================================================================
+         4. VIEW SWITCHING
+         ====================================================================== */
+      const views = document.querySelectorAll(".auth-view");
+
+      function switchView(viewName) {
+        views.forEach((v) => {
+          const isMatch = v.dataset.view === viewName;
+          v.classList.toggle("is-active", isMatch);
+        });
+
+        // Focus first input in the newly activated view for accessibility
+        const activeView = document.querySelector(`.auth-view[data-view="${viewName}"]`);
+        if (activeView) {
+          const firstInput = activeView.querySelector("input");
+          if (firstInput) {
+            setTimeout(() => firstInput.focus(), 60);
+          }
+        }
+      }
+
+      document.querySelectorAll("[data-switch]").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.switch));
+      });
+
+      /* ======================================================================
+         5. PASSWORD VISIBILITY TOGGLE & CAPS LOCK DETECTION
+         ====================================================================== */
+      document.querySelectorAll(".toggle-password").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (!input) return;
+          const isPassword = input.type === "password";
+          input.type = isPassword ? "text" : "password";
+          btn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+          btn.setAttribute("aria-pressed", String(isPassword));
+          btn.querySelector(".eye-open").style.display = isPassword ? "none" : "block";
+          btn.querySelector(".eye-closed").style.display = isPassword ? "block" : "none";
+          input.focus();
+        });
+      });
+
+      // Live Caps Lock detection on all password fields
+      const passwordInputs = document.querySelectorAll('input[type="password"]');
+      function handleCapsLock(e) {
+        if (typeof e.getModifierState !== "function") return;
+        const isCaps = e.getModifierState("CapsLock");
+        const field = e.target.closest(".field");
+        if (!field) return;
+        const badge = field.querySelector("[data-caps-indicator]");
+        if (badge) {
+          badge.classList.toggle("is-visible", isCaps);
+        }
+      }
+
+      passwordInputs.forEach((input) => {
+        input.addEventListener("keyup", handleCapsLock);
+        input.addEventListener("keydown", handleCapsLock);
+        input.addEventListener("blur", (e) => {
+          const field = e.target.closest(".field");
+          const badge = field && field.querySelector("[data-caps-indicator]");
+          if (badge) badge.classList.remove("is-visible");
+        });
+      });
+
+      /* ======================================================================
+         6. VALIDATION HELPERS & SHAKE FEEDBACK
+         ====================================================================== */
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setFieldError(fieldEl, errorEl, message) {
+        if (message) {
+          fieldEl.classList.add("has-error");
+          errorEl.textContent = message;
+        } else {
+          fieldEl.classList.remove("has-error");
+          errorEl.textContent = "";
+        }
+      }
+
+      function triggerShake(el) {
+        el.classList.remove("is-shaking");
+        void el.offsetWidth; // Force reflow
+        el.classList.add("is-shaking");
+      }
+
+      function setLoading(button, isLoading, loadingText, defaultText) {
+        button.disabled = isLoading;
+        button.classList.toggle("is-loading", isLoading);
+        const textSpan = button.querySelector(".btn-text");
+        if (textSpan) {
+          textSpan.textContent = isLoading ? loadingText : defaultText;
+        }
+      }
+
+      /* ======================================================================
+         7. REAL-TIME PASSWORD STRENGTH METER (Create Account)
+         ====================================================================== */
+      const signUpPassword = document.getElementById("signUpPassword");
+      const strengthLabel = document.getElementById("strengthLabel");
+      const strengthBars = document.querySelectorAll(".strength-bar");
+
+      function evaluatePassword(val) {
+        const checks = {
+          length: val.length >= 8,
+          upper: /[A-Z]/.test(val),
+          number: /[0-9]/.test(val),
+          symbol: /[^A-Za-z0-9]/.test(val)
+        };
+        const score = Object.values(checks).filter(Boolean).length;
+        return { checks, score };
+      }
+
+      signUpPassword.addEventListener("input", () => {
+        const val = signUpPassword.value;
+        const { checks, score } = evaluatePassword(val);
+
+        // Update checklist items
+        Object.entries(checks).forEach(([key, met]) => {
+          const item = document.querySelector(`.strength-item[data-req="${key}"]`);
+          if (item) item.classList.toggle("is-met", met);
+        });
+
+        // Update bars & label
+        const colors = ["var(--border-subtle)", "#ef4444", "#f59e0b", "#3b82f6", "#10b981"];
+        const labels = ["Empty", "Weak", "Fair", "Good", "Strong"];
+
+        strengthLabel.textContent = val.length === 0 ? "Empty" : labels[score];
+        strengthLabel.style.color = val.length === 0 ? "var(--text-muted)" : colors[score];
+
+        strengthBars.forEach((bar, idx) => {
+          bar.style.background = idx < score ? colors[score] : "var(--border-subtle)";
+        });
+      });
+
+      /* ======================================================================
+         8. DEMO ACCOUNT QUICK-FILL
+         ====================================================================== */
+      const demoFillBtn = document.getElementById("demoFillBtn");
+      const signInEmail = document.getElementById("signInEmail");
+      const signInPassword = document.getElementById("signInPassword");
+
+      demoFillBtn.addEventListener("click", () => {
+        signInEmail.value = "alex.rivera@aether.dev";
+        signInPassword.value = "Aether#2026";
+        setFieldError(
+          document.getElementById("signInEmailField"),
+          document.getElementById("signInEmailError"),
+          ""
+        );
+        setFieldError(
+          document.getElementById("signInPasswordField"),
+          document.getElementById("signInPasswordError"),
+          ""
+        );
+        showToast({
+          title: "Demo credentials filled",
+          desc: "Click Sign in to test the authenticated session.",
+          type: "info"
+        });
+        document.getElementById("signInSubmit").focus();
+      });
+
+      /* ======================================================================
+         9. AUTHENTICATED SESSION HELPER
+         ====================================================================== */
+      function enterSession({ name, email, method }) {
+        const displayName = name || email.split("@")[0].replace(/[._-]/g, " ");
+        const formattedName = displayName
+          .split(" ")
+          .filter(Boolean)
+          .map((w) => w[0].toUpperCase() + w.slice(1))
+          .join(" ");
+
+        const initials = formattedName
+          .split(" ")
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase();
+
+        document.getElementById("sessionInitials").textContent = initials || "AE";
+        document.getElementById("sessionGreeting").textContent = `Welcome, ${formattedName}`;
+        document.getElementById("sessionEmail").textContent = email;
+        document.getElementById("sessionMethod").textContent = method;
+        document.getElementById("sessionId").textContent =
+          "aeth_" + Math.random().toString(36).substring(2, 9);
+        document.getElementById("sessionTime").textContent = new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        switchView("session");
+      }
+
+      /* ======================================================================
+         10. FORM SUBMISSIONS (SIMULATED 900ms NETWORK FLOW)
+         ====================================================================== */
+      // --- Sign In ---
+      const signInForm = document.getElementById("signInForm");
+      signInForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailField = document.getElementById("signInEmailField");
+        const emailErr = document.getElementById("signInEmailError");
+        const passField = document.getElementById("signInPasswordField");
+        const passErr = document.getElementById("signInPasswordError");
+
+        const emailVal = signInEmail.value.trim();
+        const passVal = signInPassword.value;
+        let isValid = true;
+
+        if (!emailVal || !emailRegex.test(emailVal)) {
+          setFieldError(emailField, emailErr, "Please enter a valid work email address.");
+          isValid = false;
+        } else {
+          setFieldError(emailField, emailErr, "");
+        }
+
+        if (!passVal || passVal.length < 6) {
+          setFieldError(passField, passErr, "Password must be at least 6 characters.");
+          isValid = false;
+        } else {
+          setFieldError(passField, passErr, "");
+        }
+
+        if (!isValid) {
+          triggerShake(signInForm);
+          return;
+        }
+
+        const submitBtn = document.getElementById("signInSubmit");
+        setLoading(submitBtn, true, "Signing in...", "Sign in");
+
+        setTimeout(() => {
+          setLoading(submitBtn, false, "Signing in...", "Sign in");
+          enterSession({
+            email: emailVal,
+            method: "Password + TLS 1.3"
+          });
+          showToast({
+            title: "Signed in successfully",
+            desc: `Authenticated as ${emailVal}`,
+            type: "success"
+          });
+        }, 900);
+      });
+
+      // --- Create Account ---
+      const signUpForm = document.getElementById("signUpForm");
+      signUpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("signUpName");
+        const emailInput = document.getElementById("signUpEmail");
+        const nameField = document.getElementById("signUpNameField");
+        const nameErr = document.getElementById("signUpNameError");
+        const emailField = document.getElementById("signUpEmailField");
+        const emailErr = document.getElementById("signUpEmailError");
+        const passField = document.getElementById("signUpPasswordField");
+        const passErr = document.getElementById("signUpPasswordError");
+
+        let isValid = true;
+
+        if (nameInput.value.trim().length < 2) {
+          setFieldError(nameField, nameErr, "Please enter your full name.");
+          isValid = false;
+        } else {
+          setFieldError(nameField, nameErr, "");
+        }
+
+        if (!emailRegex.test(emailInput.value.trim())) {
+          setFieldError(emailField, emailErr, "Please enter a valid work email.");
+          isValid = false;
+        } else {
+          setFieldError(emailField, emailErr, "");
+        }
+
+        const { score } = evaluatePassword(signUpPassword.value);
+        if (score < 4) {
+          setFieldError(passField, passErr, "Please satisfy all password requirements.");
+          isValid = false;
+        } else {
+          setFieldError(passField, passErr, "");
+        }
+
+        if (!isValid) {
+          triggerShake(signUpForm);
+          return;
+        }
+
+        const submitBtn = document.getElementById("signUpSubmit");
+        setLoading(submitBtn, true, "Creating account...", "Create account");
+
+        setTimeout(() => {
+          setLoading(submitBtn, false, "Creating account...", "Create account");
+          enterSession({
+            name: nameInput.value.trim(),
+            email: emailInput.value.trim(),
+            method: "New Account (Verified)"
+          });
+          showToast({
+            title: "Workspace created",
+            desc: "Welcome to Aether! Your 14-day trial is active.",
+            type: "success"
+          });
+        }, 900);
+      });
+
+      // --- Reset Password ---
+      const resetForm = document.getElementById("resetForm");
+      resetForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById("resetEmail");
+        const emailField = document.getElementById("resetEmailField");
+        const emailErr = document.getElementById("resetEmailError");
+
+        if (!emailRegex.test(emailInput.value.trim())) {
+          setFieldError(emailField, emailErr, "Please enter a valid email address.");
+          triggerShake(resetForm);
+          return;
+        }
+        setFieldError(emailField, emailErr, "");
+
+        const submitBtn = document.getElementById("resetSubmit");
+        setLoading(submitBtn, true, "Sending link...", "Send recovery link");
+
+        setTimeout(() => {
+          setLoading(submitBtn, false, "Sending link...", "Send recovery link");
+          showToast({
+            title: "Recovery link sent",
+            desc: `Check ${emailInput.value.trim()} for reset instructions.`,
+            type: "success"
+          });
+          emailInput.value = "";
+          switchView("signin");
+        }, 900);
+      });
+
+      /* ======================================================================
+         11. OAUTH / SSO SIMULATED FLOW & SIGN OUT
+         ====================================================================== */
+      document.querySelectorAll("[data-sso]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const provider = btn.dataset.sso;
+          btn.disabled = true;
+          btn.classList.add("is-loading");
+
+          showToast({
+            title: `Connecting to ${provider}...`,
+            desc: "Verifying federated identity token.",
+            type: "info",
+            duration: 2400
+          });
+
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.classList.remove("is-loading");
+            enterSession({
+              name: "Alex Rivera",
+              email: `alex.rivera@${provider.toLowerCase()}.auth`,
+              method: `${provider} SSO`
+            });
+            showToast({
+              title: `${provider} authentication succeeded`,
+              desc: "Your session is now active.",
+              type: "success"
+            });
+          }, 950);
+        });
+      });
+
+      document.getElementById("signOutBtn").addEventListener("click", () => {
+        signInForm.reset();
+        signUpForm.reset();
+        switchView("signin");
+        showToast({
+          title: "Signed out",
+          desc: "Your session has been securely terminated.",
+          type: "info"
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
